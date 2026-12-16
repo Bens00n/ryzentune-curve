@@ -1,0 +1,261 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       
+        xmlns:controls="using:RyzenTune.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1440" d:DesignHeight="900"
+        x:Class="RyzenTune.SafePreview.MainWindow" x:CompileBindings="False"
+        Title="RyzenTune Curve R8 – DEMO (no hardware)"
+        Width="1420" Height="880" MinWidth="1120" MinHeight="720"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Styles>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="#121821" />
+            <Setter Property="BorderBrush" Value="#253142" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="18" />
+        </Style>
+        <Style Selector="TextBlock.caption">
+            <Setter Property="Foreground" Value="#91A0B2" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.value">
+            <Setter Property="Foreground" Value="#EFF4FA" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="TextBlock.pageTitle">
+            <Setter Property="Foreground" Value="#EFF4FA" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="ListBox.navigation">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="ListBox.navigation ListBoxItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#91A0B2" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style Selector="ListBox.navigation ListBoxItem:pointerover">
+            <Setter Property="Background" Value="#172131" />
+            <Setter Property="Foreground" Value="#DDE8F5" />
+        </Style>
+        <Style Selector="ListBox.navigation ListBoxItem:selected">
+            <Setter Property="Background" Value="#17304A" />
+            <Setter Property="Foreground" Value="#58B1FF" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="230,*">
+        <Border Grid.Column="0" Background="#0D131C" BorderBrush="#253142" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="18,22">
+                <StackPanel Margin="8,0,8,24">
+                    <TextBlock Text="RYZENTUNE" Foreground="#4BA8FF" FontSize="14" FontWeight="Bold" />
+                    <TextBlock Text="OC CONTROLLER" Foreground="#65758A" FontSize="11" Margin="0,3,0,0" />
+                </StackPanel>
+
+                <ListBox Grid.Row="1" Classes="navigation" SelectedIndex="{Binding SelectedNavigationIndex, Mode=OneWay}">
+                    <ListBoxItem><TextBlock Text="Tuning Curve" /></ListBoxItem>
+                </ListBox>
+
+                <Border Grid.Row="2" Background="#121B27" CornerRadius="8" Padding="12">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="STATUS" Classes="caption" />
+                        <TextBlock Text="{Binding MonitoringStatus}" Foreground="#91A0B2" FontSize="11" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" RowDefinitions="Auto,*">
+            <Border Grid.Row="0" Background="#0B1018" BorderBrush="#202B3A" BorderThickness="0,0,0,1" Padding="24,17">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Curve &amp; PBO Stability Controller · DEMO" FontSize="17" FontWeight="SemiBold" Foreground="#EFF4FA" />
+                        <TextBlock Text="{Binding CpuSummary}" Foreground="#91A0B2" FontSize="12" Margin="0,3,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Carousel Grid.Row="1" SelectedIndex="{Binding SelectedNavigationIndex, Mode=OneWay}">
+                <!-- TUNING CURVE -->
+                <ScrollViewer x:Name="CurveScroll" HorizontalScrollBarVisibility="Disabled">
+                <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="14">
+                    <StackPanel>
+                        <TextBlock Text="Tuning Curve" Classes="pageTitle" />
+                        <TextBlock Text="Oryginalny widok Curve Optimizer z fikcyjnymi danymi. Żadna akcja nie zmienia sprzętu." Foreground="#91A0B2" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" IsVisible="{Binding ShowRecoveryAlert}" Background="#2A171B" BorderBrush="#A43A4D" BorderThickness="1" CornerRadius="10" Padding="16,12">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                            <TextBlock Text="{Binding RecoveryAlertTitle}" Foreground="#FF7085" FontSize="16" FontWeight="Bold" />
+                            <Button IsEnabled="False" Grid.Column="1" Content="Zamknij" Classes="secondary" Padding="12,5" />
+                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding RecoveryAlertMessage}" Foreground="#F3D8DD" TextWrapping="Wrap" Margin="0,6,12,0" />
+                        </Grid>
+                    </Border>
+
+                    <UniformGrid Grid.Row="2" Columns="5" Rows="1">
+                        <Border Classes="card" Padding="12" Margin="0,0,7,0">
+                            <StackPanel Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="PPT" Classes="caption"/><TextBlock Grid.Column="1" Text="{Binding PptHistory.CurrentText}" Foreground="#EFF4FA" FontWeight="Bold"/></Grid>
+                                <controls:SparklineControl Values="{Binding PptHistory.Samples}" Stroke="#4BA8FF" Height="54" />
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding PptHistory.MinimumText}" Foreground="#65758A" FontSize="10"/><TextBlock Grid.Column="1" Text="{Binding PptHistory.MaximumText}" Foreground="#65758A" FontSize="10"/></Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="card" Padding="12" Margin="0,0,7,0">
+                            <StackPanel Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="TDC" Classes="caption"/><TextBlock Grid.Column="1" Text="{Binding TdcHistory.CurrentText}" Foreground="#EFF4FA" FontWeight="Bold"/></Grid>
+                                <controls:SparklineControl Values="{Binding TdcHistory.Samples}" Stroke="#52D1A7" Height="54" />
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding TdcHistory.MinimumText}" Foreground="#65758A" FontSize="10"/><TextBlock Grid.Column="1" Text="{Binding TdcHistory.MaximumText}" Foreground="#65758A" FontSize="10"/></Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="card" Padding="12" Margin="0,0,7,0">
+                            <StackPanel Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="EDC" Classes="caption"/><TextBlock Grid.Column="1" Text="{Binding EdcHistory.CurrentText}" Foreground="#EFF4FA" FontWeight="Bold"/></Grid>
+                                <controls:SparklineControl Values="{Binding EdcHistory.Samples}" Stroke="#9B8CFF" Height="54" />
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding EdcHistory.MinimumText}" Foreground="#65758A" FontSize="10"/><TextBlock Grid.Column="1" Text="{Binding EdcHistory.MaximumText}" Foreground="#65758A" FontSize="10"/></Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="card" Padding="12" Margin="0,0,7,0">
+                            <StackPanel Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="CPU TEMP" Classes="caption"/><TextBlock Grid.Column="1" Text="{Binding TemperatureHistory.CurrentText}" Foreground="#EFF4FA" FontWeight="Bold"/></Grid>
+                                <controls:SparklineControl Values="{Binding TemperatureHistory.Samples}" Stroke="#FFB84D" Height="54" />
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding TemperatureHistory.MinimumText}" Foreground="#65758A" FontSize="10"/><TextBlock Grid.Column="1" Text="{Binding TemperatureHistory.MaximumText}" Foreground="#65758A" FontSize="10"/></Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="card" Padding="12">
+                            <StackPanel Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="CPU CLOCK" Classes="caption"/><TextBlock Grid.Column="1" Text="{Binding ClockHistory.CurrentText}" Foreground="#EFF4FA" FontWeight="Bold"/></Grid>
+                                <controls:SparklineControl Values="{Binding ClockHistory.Samples}" Stroke="#FF6B87" Height="54" />
+                                <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding ClockHistory.MinimumText}" Foreground="#65758A" FontSize="10"/><TextBlock Grid.Column="1" Text="{Binding ClockHistory.MaximumText}" Foreground="#65758A" FontSize="10"/></Grid>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <Grid Grid.Row="3" ColumnDefinitions="7*,5*" ColumnSpacing="14">
+                        <Border Classes="card" Padding="14" VerticalAlignment="Top">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="AUTOMATYCZNA OPTYMALIZACJA" Classes="caption" />
+                                    <TextBlock Grid.Column="1" Text="{Binding CurveSessionState}" Foreground="#58B1FF" FontWeight="SemiBold" />
+                                </Grid>
+                                <TextBlock Text="Dwa etapy oryginalnego widoku: szukanie oraz walidacja (tu wyłączone)" Foreground="#91A0B2" FontSize="11" TextWrapping="Wrap" />
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                                    <StackPanel>
+                                        <TextBlock Text="RDZEŃ" Classes="caption" FontSize="9" />
+                                        <TextBlock Text="{Binding CurveCurrentCoreText}" Foreground="#EFF4FA" FontSize="14" FontWeight="Bold" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="PRÓBA" Classes="caption" FontSize="9" />
+                                        <TextBlock Text="{Binding CurveIterationText}" Foreground="#EFF4FA" FontSize="14" FontWeight="Bold" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="CZAS" Classes="caption" FontSize="9" />
+                                        <TextBlock Text="{Binding CurveRuntimeText}" Foreground="#EFF4FA" FontSize="14" FontWeight="Bold" />
+                                    </StackPanel>
+                                </Grid>
+                                <ProgressBar Minimum="0" Maximum="100" Value="{Binding NativeTuningProgress, Mode=OneWay}" Height="7" />
+                                <TextBlock Text="{Binding CurveSessionProgressText}" Foreground="#91A0B2" FontSize="10" HorizontalAlignment="Right" />
+                                <TextBlock Text="{Binding NativeTuningUserStatus}" Foreground="#A9B8CA" FontSize="11" TextWrapping="Wrap" />
+                                <WrapPanel Orientation="Horizontal">
+                                    <Button IsEnabled="False" Classes="primary" Content="Znajdź i zweryfikuj Curve" />
+                                    <Button IsEnabled="False" Classes="secondary" Content="Odczytaj bieżące Curve" />
+                                    <Button IsEnabled="False" Classes="secondary" Content="Test stabilności bez zmiany Curve" />
+                                    <Button IsEnabled="False" Classes="secondary" Content="Wznów" IsVisible="{Binding CanResumeNativeTuning}" />
+                                    <Button IsEnabled="False" Classes="danger" Content="Anuluj" IsVisible="{Binding CanCancelNativeTuning}" />
+                                    <Button IsEnabled="False" Classes="primary" Content="Sprawdź błąd z restartu i wznów" IsVisible="{Binding CanReviewDeferredCurve}" />
+                                    <Button IsEnabled="False" Classes="secondary" Content="Zakończ przerwaną próbę bez zapisu Curve" IsVisible="{Binding CanEndInterruptedCurveWithoutWrite}" />
+                                    <Button IsEnabled="False" Classes="secondary" Content="Zastosuj zapisany wynik" IsVisible="{Binding CanApplyRememberedCurve}" />
+                                </WrapPanel>
+                                <TextBlock Text="{Binding DiagnosticStatus}" Foreground="#A9B8CA" FontSize="11" TextWrapping="Wrap" />
+                                <ProgressBar Minimum="0" Maximum="100" Value="{Binding DiagnosticProgress, Mode=OneWay}" IsVisible="{Binding IsDiagnosticRunning}" Height="7" />
+                                <Button IsEnabled="False" Classes="danger" Content="Przerwij test stabilności" IsVisible="{Binding IsDiagnosticRunning}" />
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Spacing="14">
+                            <Border Classes="card" Padding="13">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="AKTYWNE USTAWIENIA" Classes="caption" />
+                                    <TextBlock Text="{Binding FirmwareSettingsText}" Foreground="#EFF4FA" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="card" Padding="13">
+                                <StackPanel Spacing="7">
+                                    <TextBlock Text="AKTUALNE CURVE OPTIMIZER" Classes="caption" />
+                                    <ItemsControl ItemsSource="{Binding CurveCores}" HorizontalAlignment="Stretch">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Width="158" Background="#0B111A" BorderBrush="{Binding Border}" BorderThickness="1" CornerRadius="6" Padding="9,7" Margin="0,0,7,7" MinHeight="58">
+                                                    <StackPanel Spacing="3">
+                                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                            <TextBlock Text="{Binding Core}" Foreground="#91A0B2" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding Value}" Foreground="#58B1FF" FontWeight="Bold" />
+                                                        </Grid>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <Expander Header="Sterowanie zaawansowane" IsEnabled="False" IsExpanded="{Binding ShowAdvanced, Mode=OneWay}">
+                                <Border Classes="card" Padding="13" BorderBrush="#315B78" Background="#101925">
+                                    <StackPanel Spacing="8">
+                                    <TextBlock Text="RĘCZNE CURVE OPTIMIZER" Classes="caption" />
+                                    <Grid ColumnDefinitions="Auto,100,Auto" ColumnSpacing="8" HorizontalAlignment="Left">
+                                        <TextBlock Text="All Core" Foreground="#91A0B2" VerticalAlignment="Center" />
+                                        <NumericUpDown IsEnabled="False" Grid.Column="1" Value="{Binding ManualAllCoreValue, Mode=OneWay}" Minimum="-30" Maximum="30" Increment="1" FormatString="0" />
+                                        <Button IsEnabled="False" Grid.Column="2" Classes="primary" Content="Zastosuj All Core" IsVisible="{Binding CanApplyManualCurve}" />
+                                    </Grid>
+                                    <ItemsControl ItemsSource="{Binding ManualCurveCores}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Width="104" Margin="0,0,7,7" Spacing="3">
+                                                    <TextBlock Text="{Binding Core}" Foreground="#91A0B2" FontSize="10" />
+                                                    <NumericUpDown IsEnabled="False" Value="{Binding Value, Mode=OneWay}" Minimum="-30" Maximum="30" Increment="1" FormatString="0" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <WrapPanel Orientation="Horizontal">
+                                        <Button IsEnabled="False" Classes="primary" Content="Zastosuj Per Core" IsVisible="{Binding CanApplyManualCurve}" />
+                                        <Button IsEnabled="False" Classes="secondary" Content="Wczytaj aktywne" IsVisible="{Binding CanApplyManualCurve}" />
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding ManualCurveStatus}" Foreground="#A9B8CA" FontSize="11" TextWrapping="Wrap" />
+                                    <TextBlock Text="Wartości ręczne dotyczą bieżącej sesji." Foreground="#65758A" FontSize="10" TextWrapping="Wrap" />
+                                    <Separator Background="#30445C" Margin="0,5" />
+                                    <TextBlock Text="TRWAŁY ZAPIS CURVE" Classes="caption" />
+                                    <TextBlock Text="{Binding CurveBiosWriteStatus}" Foreground="#FFB84D" FontSize="11" TextWrapping="Wrap" />
+                                    <Button IsEnabled="False" Classes="primary" Content="Zapisz Curve do BIOS-u" IsVisible="{Binding CanSaveCurveToBios}" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                </Border>
+                            </Expander>
+                        </StackPanel>
+                    </Grid>
+
+                </Grid>
+                </ScrollViewer>
+
+                            </Carousel>
+        </Grid>
+    </Grid>
+</Window>
